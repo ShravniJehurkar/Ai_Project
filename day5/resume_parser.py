@@ -1,4 +1,3 @@
-
 import os
 import time
 import json
@@ -12,11 +11,7 @@ from pydantic import BaseModel, Field
 from pypdf import PdfReader
 from docx import Document
 
-
-# -------------------------------
 # GROQ SETUP
-# -------------------------------
-
 load_dotenv()
 
 my_api_key = os.getenv("GROQ_API_KEY")
@@ -37,9 +32,7 @@ def get_response_content(response) -> str:
     return content
 
 
-# -------------------------------
 # JOB DESCRIPTION
-# -------------------------------
 
 job_description = """
 # Job Title: Full Stack Developer
@@ -101,9 +94,7 @@ Candidates should have experience with at least one backend programming language
 """
 
 
-# -------------------------------
 # JOB DESCRIPTION SCHEMA
-# -------------------------------
 
 class JobD(BaseModel):
     role: str
@@ -168,11 +159,7 @@ job = JobD.model_validate(job_data)
 print("Minimum experience:", job.minimum_experience)
 print("Education requirements:", job.education_requirements)
 
-
-# -------------------------------
 # RESUME SCHEMAS
-# -------------------------------
-
 class MatchResult(BaseModel):
     score: float
     details: dict[str, Any]
@@ -202,10 +189,7 @@ class Resume(BaseModel):
 
 resume_schema = Resume.model_json_schema()
 
-
-# -------------------------------
 # RESUME SCORING
-# -------------------------------
 
 def final_score(job: JobD, resume: Resume) -> MatchResult:
 
@@ -260,9 +244,7 @@ Keep the response concise and do not invent information.
     return MatchResult.model_validate_json(raw_output)
 
 
-# -------------------------------
 # RESUME PARSER
-# -------------------------------
 
 def parse_resume(resume_text: str) -> Resume:
 
@@ -324,10 +306,7 @@ Parse the following resume:
     return Resume.model_validate_json(raw_output)
 
 
-# -------------------------------
 # PDF READER
-# -------------------------------
-
 def read_pdf(file_path: Path) -> str:
 
     reader = PdfReader(str(file_path))
@@ -342,10 +321,7 @@ def read_pdf(file_path: Path) -> str:
     return text
 
 
-# -------------------------------
 # DOCX READER
-# -------------------------------
-
 def read_docx(file_path: Path) -> str:
 
     document = Document(str(file_path))
@@ -364,9 +340,8 @@ def read_docx(file_path: Path) -> str:
     return text
 
 
-# -------------------------------
 # READ RESUME
-# -------------------------------
+
 
 def read_resume(file_path: Path) -> str:
 
@@ -380,9 +355,7 @@ def read_resume(file_path: Path) -> str:
         raise ValueError(f"Unsupported file format: {file_path.suffix}")
 
 
-# -------------------------------
 # PROCESS ALL RESUMES
-# -------------------------------
 
 resume_folder = Path("resumes")
 
@@ -422,11 +395,7 @@ for file_path in resume_folder.iterdir():
 
     time.sleep(5)
 
-
-# -------------------------------
 # RANK CANDIDATES
-# -------------------------------
-
 all_results.sort(
     key=lambda candidate: candidate["score"],
     reverse=True
