@@ -3,7 +3,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 from groq import Groq
 from groq.types.chat import ChatCompletionMessageParam
-
+#Streaming is used for humans i.e it loads the things one by one
+#so that humans don't have to wait for long until the process is completed
+# Example: Chatgpt 
 load_dotenv()
 my_api_key=os.getenv("GROQ_API_KEY")
 
